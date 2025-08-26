@@ -6,9 +6,9 @@ import {
   AztecAddress,
 } from "@aztec/aztec.js";
 import {
-  CounterContract,
-  CounterContractArtifact,
-} from "../artifacts/Counter.js";
+  PrivateCallsContract,
+  PrivateCallsContractArtifact,
+} from "../artifacts/PrivateCalls.js";
 
 export const createPXE = async (id: number = 0) => {
   const { BASE_PXE_URL = `http://localhost` } = process.env;
@@ -23,22 +23,22 @@ export const setupSandbox = async () => {
 };
 
 /**
- * Deploys the Counter contract.
+ * Deploys the PrivateCalls contract.
  * @param deployer - The wallet to deploy the contract with.
  * @param owner - The address of the owner of the contract.
  * @returns A deployed contract instance.
  */
-export async function deployCounter(
+export async function deployPrivateCalls(
   deployer: AccountWallet,
-  owner: AztecAddress,
-): Promise<CounterContract> {
+  contractAddress: AztecAddress,
+): Promise<PrivateCallsContract> {
   const contract = await Contract.deploy(
     deployer,
-    CounterContractArtifact,
-    [owner],
+    PrivateCallsContractArtifact,
+    [contractAddress],
     "constructor", // not actually needed since it's the default constructor
   )
     .send()
     .deployed();
-  return contract as CounterContract;
+  return contract as PrivateCallsContract;
 }

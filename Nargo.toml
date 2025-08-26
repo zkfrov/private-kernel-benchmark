@@ -1,7 +1,7 @@
 [workspace]
 members = [
-    "src/nr/counter_contract",
+    "src/nr/private_calls_contract",
 ]
 
 [benchmark]
-counter = "benchmarks/counter.benchmark.ts"
+private_calls = "benchmarks/private_calls.benchmark.ts"
