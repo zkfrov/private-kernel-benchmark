@@ -1,65 +1,91 @@
-import {
-  PrivateCallsContract,
-} from "../artifacts/PrivateCalls.js";
-import {
-  AccountWallet,
-  CompleteAddress,
-  PXE,
-  AccountWalletWithSecretKey,
-} from "@aztec/aztec.js";
-import { getInitialTestAccountsWallets } from "@aztec/accounts/testing";
-import { deployPrivateCalls, setupSandbox } from "./utils.js";
-import { describe, it, expect, beforeAll, beforeEach } from "vitest";
+import { TxStatus } from "@aztec/aztec.js/tx";
+import { TestWallet } from "@aztec/test-wallet/server";
+import { AztecAddress } from "@aztec/aztec.js/addresses";
+import { type AztecLMDBStoreV2 } from "@aztec/kv-store/lmdb-v2";
+
+import { PrivateCallsContract } from "../artifacts/PrivateCalls.js";
+
+import { deployPrivateCalls, setupTestSuite } from "./utils.js";
+
+import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest";
 
 describe("PrivateCalls Contract", () => {
-  let pxe: PXE;
-  let wallets: AccountWalletWithSecretKey[] = [];
-  let accounts: CompleteAddress[] = [];
+  let store: AztecLMDBStoreV2;
 
-  let alice: AccountWallet;
-  let bob: AccountWallet;
-  let carl: AccountWallet;
+  let wallet: TestWallet;
+  let accounts: AztecAddress[];
 
-  let privateCallsCallee: PrivateCallsContract;
-  let privateCallsCaller: PrivateCallsContract;
+  let alice: AztecAddress;
+  let bob: AztecAddress;
+  let carl: AztecAddress;
+
+  let privateCallsContract: PrivateCallsContract;
 
   beforeAll(async () => {
-    pxe = await setupSandbox();
+    ({ store, wallet, accounts } = await setupTestSuite());
 
-    wallets = await getInitialTestAccountsWallets(pxe);
-    accounts = wallets.map((w) => w.getCompleteAddress());
-
-    alice = wallets[0];
-    bob = wallets[1];
-    carl = wallets[2];
+    [alice, bob, carl] = accounts;
   });
 
   beforeEach(async () => {
-    privateCallsCallee = await deployPrivateCalls(alice, alice.getAddress());
-    privateCallsCaller = await deployPrivateCalls(alice, privateCallsCallee.address);
+    privateCallsContract = await deployPrivateCalls(wallet, alice);
+  });
+
+  afterAll(async () => {
+    await store.delete();
   });
 
   it("call_empty_function", async () => {
-    await privateCallsCaller.methods.empty_function().send().wait();
+    const tx = await privateCallsContract
+      .withWallet(wallet)
+      .methods.empty_function()
+      .send({ from: alice })
+      .wait();
+    expect(tx.status).toEqual(TxStatus.SUCCESS);
   });
 
   it("call_empty_function_1_time", async () => {
-    await privateCallsCaller.methods.call_empty_function_1_time().send().wait();
+    const tx = await privateCallsContract
+      .withWallet(wallet)
+      .methods.call_empty_function_1_time()
+      .send({ from: alice })
+      .wait();
+    expect(tx.status).toEqual(TxStatus.SUCCESS);
   });
 
   it("call_empty_function_2_times", async () => {
-    await privateCallsCaller.methods.call_empty_function_2_times().send().wait();
+    const tx = await privateCallsContract
+      .withWallet(wallet)
+      .methods.call_empty_function_2_times()
+      .send({ from: alice })
+      .wait();
+    expect(tx.status).toEqual(TxStatus.SUCCESS);
   });
 
   it("call_empty_function_3_times", async () => {
-    await privateCallsCaller.methods.call_empty_function_3_times().send().wait();
+    const tx = await privateCallsContract
+      .withWallet(wallet)
+      .methods.call_empty_function_3_times()
+      .send({ from: alice })
+      .wait();
+    expect(tx.status).toEqual(TxStatus.SUCCESS);
   });
 
   it("call_empty_function_4_times", async () => {
-    await privateCallsCaller.methods.call_empty_function_4_times().send().wait();
+    const tx = await privateCallsContract
+      .withWallet(wallet)
+      .methods.call_empty_function_4_times()
+      .send({ from: alice })
+      .wait();
+    expect(tx.status).toEqual(TxStatus.SUCCESS);
   });
 
   it("call_empty_function_5_times", async () => {
-    await privateCallsCaller.methods.call_empty_function_5_times().send().wait();
+    const tx = await privateCallsContract
+      .withWallet(wallet)
+      .methods.call_empty_function_5_times()
+      .send({ from: alice })
+      .wait();
+    expect(tx.status).toEqual(TxStatus.SUCCESS);
   });
 });
