@@ -1,25 +1,67 @@
+import { type PXE } from "@aztec/pxe/server";
+import { createLogger } from "@aztec/aztec.js/log";
+import { type Wallet } from "@aztec/aztec.js/wallet";
+import { createStore } from "@aztec/kv-store/lmdb-v2";
+import { AztecAddress } from "@aztec/aztec.js/addresses";
+import { createPXE, getPXEConfig } from "@aztec/pxe/server";
+import { type AztecLMDBStoreV2 } from "@aztec/kv-store/lmdb-v2";
+import { Contract, type DeployOptions } from "@aztec/aztec.js/contracts";
+import { createAztecNodeClient, waitForNode } from "@aztec/aztec.js/node";
 import {
-  waitForPXE,
-  createPXEClient,
-  AccountWallet,
-  Contract,
-  AztecAddress,
-} from "@aztec/aztec.js";
+  registerInitialSandboxAccountsInWallet,
+  TestWallet,
+} from "@aztec/test-wallet/server";
+
 import {
   PrivateCallsContract,
   PrivateCallsContractArtifact,
 } from "../artifacts/PrivateCalls.js";
 
-export const createPXE = async (id: number = 0) => {
-  const { BASE_PXE_URL = `http://localhost` } = process.env;
-  const url = `${BASE_PXE_URL}:${8080 + id}`;
-  const pxe = createPXEClient(url);
-  await waitForPXE(pxe);
-  return pxe;
+export const logger = createLogger("aztec:private-kernel-benchmark");
+
+const { NODE_URL = "http://localhost:8080" } = process.env;
+const node = createAztecNodeClient(NODE_URL);
+await waitForNode(node);
+const { PXE_VERSION = "2" } = process.env;
+const pxeVersion = parseInt(PXE_VERSION);
+const l1Contracts = await node.getL1ContractAddresses();
+const config = getPXEConfig();
+const fullConfig = { ...config, l1Contracts };
+fullConfig.proverEnabled = false;
+
+/**
+ * Setup the PXE and the store
+ * @param suffix - optional - The suffix to use for the store directory.
+ * @returns The PXE and the store
+ */
+export const setupPXE = async (suffix?: string) => {
+  const storeDir = suffix ? `store-${suffix}` : "store";
+  const store: AztecLMDBStoreV2 = await createStore("pxe", pxeVersion, {
+    dataDirectory: storeDir,
+    dataStoreMapSizeKb: 1e6,
+  });
+  const pxe: PXE = await createPXE(node, fullConfig, { store });
+  return { pxe, store };
 };
 
-export const setupSandbox = async () => {
-  return createPXE();
+/**
+ * Setup the PXE, the store and the wallet
+ * @param suffix - optional - The suffix to use for the store directory.
+ * @returns The PXE, the store, the wallet and the accounts
+ */
+export const setupTestSuite = async (suffix?: string) => {
+  const { pxe, store } = await setupPXE(suffix);
+  const aztecNode = createAztecNodeClient(NODE_URL);
+  const wallet: TestWallet = await TestWallet.create(aztecNode);
+  const accounts: AztecAddress[] =
+    await registerInitialSandboxAccountsInWallet(wallet);
+
+  return {
+    pxe,
+    store,
+    wallet,
+    accounts,
+  };
 };
 
 /**
@@ -29,16 +71,17 @@ export const setupSandbox = async () => {
  * @returns A deployed contract instance.
  */
 export async function deployPrivateCalls(
-  deployer: AccountWallet,
-  contractAddress: AztecAddress,
+  wallet: Wallet,
+  deployer: AztecAddress,
+  options?: DeployOptions,
 ): Promise<PrivateCallsContract> {
   const contract = await Contract.deploy(
-    deployer,
+    wallet,
     PrivateCallsContractArtifact,
-    [contractAddress],
-    "constructor", // not actually needed since it's the default constructor
+    [],
+    undefined,
   )
-    .send()
+    .send({ ...options, from: deployer })
     .deployed();
   return contract as PrivateCallsContract;
 }

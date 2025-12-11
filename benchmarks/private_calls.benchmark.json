@@ -1,46 +1,53 @@
 {
   "summary": {
-    "empty_function": 293988,
-    "call_empty_function_1_time": 396668,
-    "call_empty_function_2_times": 495349,
-    "call_empty_function_3_times": 594029,
-    "call_empty_function_4_times": 739399,
-    "call_empty_function_5_times": 838079
+    "empty_function": 385283,
+    "call_empty_function_1_time": 490108,
+    "call_empty_function_2_times": 594932,
+    "call_empty_function_3_times": 699757,
+    "call_empty_function_4_times": 804581,
+    "call_empty_function_5_times": 909406,
+    "call_empty_function_6_times": 1014230,
+    "call_empty_function_7_times": 1119055,
+    "call_empty_function_8_times": 1223879
   },
   "results": [
     {
       "name": "empty_function",
-      "totalGateCount": 293988,
+      "totalGateCount": 385283,
       "gateCounts": [
         {
           "circuitName": "SchnorrAccount:entrypoint",
-          "gateCount": 22551
+          "gateCount": 23744
         },
         {
           "circuitName": "private_kernel_init",
-          "gateCount": 41409
+          "gateCount": 46760
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "private_kernel_reset",
-          "gateCount": 97643
+          "gateCount": 116730
         },
         {
           "circuitName": "private_kernel_tail",
-          "gateCount": 33705
+          "gateCount": 54146
+        },
+        {
+          "circuitName": "hiding_kernel",
+          "gateCount": 39079
         }
       ],
       "gas": {
         "gasLimits": {
           "daGas": 1127,
-          "l2Gas": 2225
+          "l2Gas": 2258
         },
         "teardownGasLimits": {
           "daGas": 0,
@@ -50,45 +57,49 @@
     },
     {
       "name": "call_empty_function_1_time",
-      "totalGateCount": 396668,
+      "totalGateCount": 490108,
       "gateCounts": [
         {
           "circuitName": "SchnorrAccount:entrypoint",
-          "gateCount": 22551
+          "gateCount": 23744
         },
         {
           "circuitName": "private_kernel_init",
-          "gateCount": 41409
+          "gateCount": 46760
         },
         {
           "circuitName": "PrivateCalls:call_empty_function_1_time",
-          "gateCount": 9837
+          "gateCount": 5498
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "private_kernel_reset",
-          "gateCount": 97643
+          "gateCount": 116730
         },
         {
           "circuitName": "private_kernel_tail",
-          "gateCount": 33705
+          "gateCount": 54146
+        },
+        {
+          "circuitName": "hiding_kernel",
+          "gateCount": 39079
         }
       ],
       "gas": {
         "gasLimits": {
           "daGas": 1127,
-          "l2Gas": 2225
+          "l2Gas": 2258
         },
         "teardownGasLimits": {
           "daGas": 0,
@@ -98,53 +109,57 @@
     },
     {
       "name": "call_empty_function_2_times",
-      "totalGateCount": 495349,
+      "totalGateCount": 594932,
       "gateCounts": [
         {
           "circuitName": "SchnorrAccount:entrypoint",
-          "gateCount": 22551
+          "gateCount": 23744
         },
         {
           "circuitName": "private_kernel_init",
-          "gateCount": 41409
+          "gateCount": 46760
         },
         {
           "circuitName": "PrivateCalls:call_empty_function_2_times",
-          "gateCount": 9838
+          "gateCount": 5498
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "private_kernel_reset",
-          "gateCount": 97643
+          "gateCount": 116730
         },
         {
           "circuitName": "private_kernel_tail",
-          "gateCount": 33705
+          "gateCount": 54146
+        },
+        {
+          "circuitName": "hiding_kernel",
+          "gateCount": 39079
         }
       ],
       "gas": {
         "gasLimits": {
           "daGas": 1127,
-          "l2Gas": 2225
+          "l2Gas": 2258
         },
         "teardownGasLimits": {
           "daGas": 0,
@@ -154,61 +169,65 @@
     },
     {
       "name": "call_empty_function_3_times",
-      "totalGateCount": 594029,
+      "totalGateCount": 699757,
       "gateCounts": [
         {
           "circuitName": "SchnorrAccount:entrypoint",
-          "gateCount": 22551
+          "gateCount": 23744
         },
         {
           "circuitName": "private_kernel_init",
-          "gateCount": 41409
+          "gateCount": 46760
         },
         {
           "circuitName": "PrivateCalls:call_empty_function_3_times",
-          "gateCount": 9838
+          "gateCount": 5499
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "private_kernel_reset",
-          "gateCount": 97643
+          "gateCount": 116730
         },
         {
           "circuitName": "private_kernel_tail",
-          "gateCount": 33705
+          "gateCount": 54146
+        },
+        {
+          "circuitName": "hiding_kernel",
+          "gateCount": 39079
         }
       ],
       "gas": {
         "gasLimits": {
           "daGas": 1127,
-          "l2Gas": 2225
+          "l2Gas": 2258
         },
         "teardownGasLimits": {
           "daGas": 0,
@@ -218,69 +237,73 @@
     },
     {
       "name": "call_empty_function_4_times",
-      "totalGateCount": 739399,
+      "totalGateCount": 804581,
       "gateCounts": [
         {
           "circuitName": "SchnorrAccount:entrypoint",
-          "gateCount": 22551
+          "gateCount": 23744
         },
         {
           "circuitName": "private_kernel_init",
-          "gateCount": 41409
+          "gateCount": 46760
         },
         {
           "circuitName": "PrivateCalls:call_empty_function_4_times",
-          "gateCount": 9839
+          "gateCount": 5499
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "private_kernel_reset",
-          "gateCount": 144332
+          "gateCount": 116730
         },
         {
           "circuitName": "private_kernel_tail",
-          "gateCount": 33705
+          "gateCount": 54146
+        },
+        {
+          "circuitName": "hiding_kernel",
+          "gateCount": 39079
         }
       ],
       "gas": {
         "gasLimits": {
           "daGas": 1127,
-          "l2Gas": 2225
+          "l2Gas": 2258
         },
         "teardownGasLimits": {
           "daGas": 0,
@@ -290,77 +313,381 @@
     },
     {
       "name": "call_empty_function_5_times",
-      "totalGateCount": 838079,
+      "totalGateCount": 909406,
       "gateCounts": [
         {
           "circuitName": "SchnorrAccount:entrypoint",
-          "gateCount": 22551
+          "gateCount": 23744
         },
         {
           "circuitName": "private_kernel_init",
-          "gateCount": 41409
+          "gateCount": 46760
         },
         {
           "circuitName": "PrivateCalls:call_empty_function_5_times",
-          "gateCount": 9839
+          "gateCount": 5500
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "PrivateCalls:empty_function",
-          "gateCount": 5837
+          "gateCount": 5497
         },
         {
           "circuitName": "private_kernel_inner",
-          "gateCount": 92843
+          "gateCount": 99327
         },
         {
           "circuitName": "private_kernel_reset",
-          "gateCount": 144332
+          "gateCount": 116730
         },
         {
           "circuitName": "private_kernel_tail",
-          "gateCount": 33705
+          "gateCount": 54146
+        },
+        {
+          "circuitName": "hiding_kernel",
+          "gateCount": 39079
         }
       ],
       "gas": {
         "gasLimits": {
           "daGas": 1127,
-          "l2Gas": 2225
+          "l2Gas": 2258
+        },
+        "teardownGasLimits": {
+          "daGas": 0,
+          "l2Gas": 0
+        }
+      }
+    },
+    {
+      "name": "call_empty_function_6_times",
+      "totalGateCount": 1014230,
+      "gateCounts": [
+        {
+          "circuitName": "SchnorrAccount:entrypoint",
+          "gateCount": 23744
+        },
+        {
+          "circuitName": "private_kernel_init",
+          "gateCount": 46760
+        },
+        {
+          "circuitName": "PrivateCalls:call_empty_function_6_times",
+          "gateCount": 5500
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "private_kernel_reset",
+          "gateCount": 116730
+        },
+        {
+          "circuitName": "private_kernel_tail",
+          "gateCount": 54146
+        },
+        {
+          "circuitName": "hiding_kernel",
+          "gateCount": 39079
+        }
+      ],
+      "gas": {
+        "gasLimits": {
+          "daGas": 1127,
+          "l2Gas": 2258
+        },
+        "teardownGasLimits": {
+          "daGas": 0,
+          "l2Gas": 0
+        }
+      }
+    },
+    {
+      "name": "call_empty_function_7_times",
+      "totalGateCount": 1119055,
+      "gateCounts": [
+        {
+          "circuitName": "SchnorrAccount:entrypoint",
+          "gateCount": 23744
+        },
+        {
+          "circuitName": "private_kernel_init",
+          "gateCount": 46760
+        },
+        {
+          "circuitName": "PrivateCalls:call_empty_function_7_times",
+          "gateCount": 5501
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "private_kernel_reset",
+          "gateCount": 116730
+        },
+        {
+          "circuitName": "private_kernel_tail",
+          "gateCount": 54146
+        },
+        {
+          "circuitName": "hiding_kernel",
+          "gateCount": 39079
+        }
+      ],
+      "gas": {
+        "gasLimits": {
+          "daGas": 1127,
+          "l2Gas": 2258
+        },
+        "teardownGasLimits": {
+          "daGas": 0,
+          "l2Gas": 0
+        }
+      }
+    },
+    {
+      "name": "call_empty_function_8_times",
+      "totalGateCount": 1223879,
+      "gateCounts": [
+        {
+          "circuitName": "SchnorrAccount:entrypoint",
+          "gateCount": 23744
+        },
+        {
+          "circuitName": "private_kernel_init",
+          "gateCount": 46760
+        },
+        {
+          "circuitName": "PrivateCalls:call_empty_function_8_times",
+          "gateCount": 5501
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "PrivateCalls:empty_function",
+          "gateCount": 5497
+        },
+        {
+          "circuitName": "private_kernel_inner",
+          "gateCount": 99327
+        },
+        {
+          "circuitName": "private_kernel_reset",
+          "gateCount": 116730
+        },
+        {
+          "circuitName": "private_kernel_tail",
+          "gateCount": 54146
+        },
+        {
+          "circuitName": "hiding_kernel",
+          "gateCount": 39079
+        }
+      ],
+      "gas": {
+        "gasLimits": {
+          "daGas": 1127,
+          "l2Gas": 2258
         },
         "teardownGasLimits": {
           "daGas": 0,
@@ -370,11 +697,14 @@
     }
   ],
   "gasSummary": {
-    "empty_function": 3352,
-    "call_empty_function_1_time": 3352,
-    "call_empty_function_2_times": 3352,
-    "call_empty_function_3_times": 3352,
-    "call_empty_function_4_times": 3352,
-    "call_empty_function_5_times": 3352
+    "empty_function": 3385,
+    "call_empty_function_1_time": 3385,
+    "call_empty_function_2_times": 3385,
+    "call_empty_function_3_times": 3385,
+    "call_empty_function_4_times": 3385,
+    "call_empty_function_5_times": 3385,
+    "call_empty_function_6_times": 3385,
+    "call_empty_function_7_times": 3385,
+    "call_empty_function_8_times": 3385
   }
 }

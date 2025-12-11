@@ -1,224 +1,202 @@
-# Aztec Noir Boilerplate
+# Aztec Private Kernel Benchmark
 
-<div align="center"><strong>Start your next Aztec project with Noir in seconds</strong></div>
-<div align="center">A highly scalable foundation for building privacy-preserving smart contracts on Aztec</div>
+<div align="center"><strong>Measuring the cost of private function calls in Aztec</strong></div>
+<div align="center">Benchmark suite for analyzing gate count overhead in Aztec's private kernel circuits</div>
 
 <br />
 
-## Features
+## Overview
 
-<dl>
-  <dt>Sample Noir contract</dt>
-  <dd>Basic Counter contract demonstrating private-to-public execution patterns and owner access control.</dd>
+This repository benchmarks the gate count overhead introduced by nested private function calls in Aztec. It measures how the total gate count scales as you increase the number of private-to-private calls within a transaction.
 
-  <dt>Aztec development setup</dt>
-  <dd>Pre-configured Aztec workspace with Noir contract compilation and TypeScript artifact generation.</dd>
+### Key Findings
 
-  <dt>TypeScript integration</dt>
-  <dd>Complete TypeScript setup with generated contract bindings and utilities for interacting with Aztec sandbox.</dd>
+Each additional private function call adds approximately **~104,825 gates** to the transaction:
+- `private_kernel_inner`: ~99,327 gates
+- Contract function execution: ~5,497 gates
 
-  <dt>Comprehensive testing</dt>
-  <dd>Noir unit tests for contract logic and TypeScript integration tests using Vitest. Tests automatically start and manage the Aztec sandbox - no manual setup required.</dd>
+The baseline overhead for a single private function (no nested calls) is **~385,283 gates**, which includes:
+- `SchnorrAccount:entrypoint`: ~23,744 gates
+- `private_kernel_init`: ~46,760 gates
+- `private_kernel_inner`: ~99,327 gates
+- `private_kernel_reset`: ~116,730 gates
+- `private_kernel_tail`: ~54,146 gates
+- `hiding_kernel`: ~39,079 gates
 
-  <dt>Automated benchmarking</dt>
-  <dd>GitHub Actions workflow that automatically benchmarks your contracts on every PR, comparing Gates, DA Gas and L2 Gas against the base branch.</dd>
+> **Note:** The maximum number of nested private calls per function is 8, as defined by `MAX_PRIVATE_CALL_STACK_LENGTH_PER_CALL`.
 
-  <dt>Development tooling</dt>
-  <dd>Integrated linting with Prettier and streamlined build commands for rapid development.</dd>
-</dl>
+## Results
+
+![Gate Count Breakdown](plots/gate_count_breakdown.png)
+
+### Summary Table
+
+| Function | Total Gates |
+|----------|-------------|
+| `empty_function` (baseline) | 385,283 |
+| `call_empty_function_1_time` | 490,108 |
+| `call_empty_function_2_times` | 594,932 |
+| `call_empty_function_3_times` | 699,757 |
+| `call_empty_function_4_times` | 804,581 |
+| `call_empty_function_5_times` | 909,406 |
+| `call_empty_function_6_times` | 1,014,230 |
+| `call_empty_function_7_times` | 1,119,055 |
+| `call_empty_function_8_times` | 1,223,879 |
 
 ## Setup
 
-1. Install Aztec by following the instructions from [their documentation](https://docs.aztec.network/developers/getting_started).
-2. Install the dependencies by running: `yarn install`
-3. Ensure you have Docker installed and running (required for Aztec sandbox)
+### Prerequisites
+
+1. **Node.js** >= 22.0.0
+2. **Yarn** >= 1.22.0
+3. **Docker** installed and running (required for Aztec sandbox)
+4. **Aztec CLI** - Install by following [Aztec documentation](https://docs.aztec.network/developers/getting_started)
+
+### Installation
+
+```bash
+yarn install
+```
 
 ## Build
 
-The complete build pipeline includes cleaning, compiling Noir contracts, and generating TypeScript artifacts:
+Compile the Noir contracts and generate TypeScript artifacts:
 
 ```bash
 yarn build
 ```
 
-This runs:
-- `yarn clean` - Removes all build artifacts
-- `yarn compile` - Compiles Noir contracts using aztec-nargo
-- `yarn codegen` - Generates TypeScript bindings from compiled contracts
-
-## Running tests
-
-### Prerequisites
-The tests **automatically start and manage the Aztec sandbox** for you. 
-
-**Option 1: Automatic**
-Just run the tests and the sandbox will be handled automatically:
+Or use the shorthand:
 
 ```bash
-yarn test  # Sandbox starts automatically and stops when tests complete
+yarn ccc  # clean, compile, codegen
 ```
 
-**Option 2: Manual Control** 
-If you prefer to manage the sandbox yourself (e.g., for debugging or multiple test runs):
+## Running Benchmarks
+
+Benchmarks require the Aztec sandbox. You have two options:
+
+### Option 1: Automatic Sandbox Management (Recommended)
 
 ```bash
-aztec start --sandbox  # Start manually in separate terminal
-yarn test              # Run tests against existing sandbox
+yarn bench
 ```
 
-The sandbox runs on `http://localhost:8080` by default.
+The sandbox will start automatically and stop when benchmarks complete.
 
-### All tests
-Run both Noir contract tests and TypeScript integration tests:
+### Option 2: Manual Sandbox Control
+
+```bash
+# Terminal 1: Start sandbox manually
+aztec start --sandbox
+
+# Terminal 2: Run benchmarks
+yarn bench
+```
+
+Benchmark results are saved to `benchmarks/private_calls.benchmark.json`.
+
+## Generating Plots
+
+After running benchmarks, generate visualizations:
+
+```bash
+# Static PNG plots
+yarn plot:non-interactive
+
+# Interactive HTML plots
+yarn plot:interactive
+```
+
+Generated plots are saved to the `plots/` directory.
+
+## Running Tests
+
+### All Tests
 
 ```bash
 yarn test
 ```
 
-### Noir tests only
-Test your contract logic directly:
+### Noir Contract Tests Only
 
 ```bash
 yarn test:nr
 ```
 
-### TypeScript integration tests only
-Test contract interactions through TypeScript:
+### TypeScript Integration Tests Only
 
 ```bash
 yarn test:js
 ```
 
-## Benchmarking
-
-This repository includes automated benchmarking that measures and compares performance metrics across pull requests.
-
-### Metrics tracked
-- **Gates**: Total gate count in zero-knowledge circuits (measures circuit complexity)
-- **DA Gas**: Data Availability gas costs
-- **L2 Gas**: Layer 2 execution gas costs
-
-### GitHub Actions integration
-Every pull request automatically:
-1. Runs benchmarks on the base branch
-2. Runs benchmarks on your PR branch
-3. Generates a comparison report as a PR comment
-4. Shows performance improvements or regressions
-
-### Running benchmarks locally
-
-Benchmarks also benefit from automatic sandbox management:
-
-```bash
-# Option 1: Automatic sandbox management (recommended)
-yarn benchmark  # Sandbox starts automatically
-
-# Option 2: Manual sandbox control
-aztec start --sandbox  # Start manually in separate terminal
-yarn benchmark          # Run against existing sandbox
-```
-
-Benchmark results are saved to `benchmarks/` directory.
-
-### Adding new benchmarks
-
-Create a new benchmark file extending the base `Benchmark` class or add a new method line to your existing setup:
-
-```typescript
-import { Benchmark } from '@defi-wonderland/aztec-benchmark';
-
-export class MyContractBenchmark extends Benchmark {
-  async setup() {
-    // Initialize your contract and dependencies
-  }
-
-  getMethods(context: CounterBenchmarkContext): BenchmarkedInteraction[] {
-    const { contract, accounts } = context;
-    const [alice] = accounts;
-
-    const methods = [
-      // Add the function calls that you want to benchmark here
-      contract.withWallet(alice).methods.method(1),
-    ] as BenchmarkedInteraction[];
-
-    return methods.filter(Boolean);
-  }
-}
-```
-
-## Project structure
+## Project Structure
 
 ```
 ├── src/
-│   ├── nr/                     # Noir contracts
-│   │   └── counter_contract/   # Example Counter contract
-│   ├── ts/                     # TypeScript tests and utilities
-│   └── artifacts/              # Generated TypeScript bindings
-├── benchmarks/                 # Performance benchmarking
-├── target/                     # Compiled Noir artifacts
-└── .github/
-    └── workflows/              # CI/CD pipelines
+│   ├── nr/                        # Noir contracts
+│   │   └── private_calls_contract/
+│   │       └── src/main.nr        # Benchmark contract with nested calls
+│   ├── ts/                        # TypeScript tests and utilities
+│   └── artifacts/                 # Generated TypeScript bindings
+├── benchmarks/                    # Benchmark definitions and results
+│   ├── private_calls.benchmark.ts
+│   └── private_calls.benchmark.json
+├── plots/                         # Generated visualizations
+├── scripts/                       # Plotting scripts
+└── target/                        # Compiled Noir artifacts
 ```
 
-## Contract architecture
+## How It Works
 
-The Counter contract demonstrates key Aztec patterns:
+The benchmark contract (`PrivateCalls`) contains functions that perform varying numbers of nested private calls:
 
-### Private-to-Public execution pattern
-The `increment()` function is private but enqueues a public `increment_internal()` call. This pattern maintains privacy while updating public state.
+```noir
+#[external("private")]
+fn empty_function() {
+    // Baseline: no nested calls
+}
 
-### Storage
-- **Owner**: Immutable address set at deployment
-- **Counter**: Mutable public value
+#[external("private")]
+fn call_empty_function_1_time() {
+    PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+}
 
-### Functions
-- `constructor`: Initializes contract with owner
-- `get_owner`: Returns owner address (public)
-- `increment`: Private function that enqueues public state update
-- `increment_internal`: Internal public function for state modification
-- `get_counter`: Returns current counter value (public)
+#[external("private")]
+fn call_empty_function_2_times() {
+    PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+    PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+}
 
-## Development workflow
-
-1. **Modify Noir contracts** in `src/nr/`
-2. **Run `yarn build`** to rebuild and regenerate TypeScript artifacts
-3. **Write tests** in `src/ts/` using generated artifacts
-4. **Run tests** with `yarn test` (sandbox starts automatically)
-5. **Format code** with `yarn lint:prettier`
-6. **Create PR** and review automated benchmark results
-
-## Code quality
-
-Format all TypeScript and JavaScript files:
-
-```bash
-yarn lint:prettier
+// ... up to 8 nested calls
 ```
 
-## Commit Guidelines
+Each function is benchmarked to measure the total gate count, providing insights into the overhead of Aztec's private kernel circuits.
 
-This project uses [Conventional Commits](https://www.conventionalcommits.org/) to ensure consistent and meaningful commit messages. All commits are automatically validated using commitlint.
+## Available Scripts
 
+| Command | Description |
+|---------|-------------|
+| `yarn build` | Compile contracts and generate TypeScript bindings |
+| `yarn ccc` | Clean, compile, and codegen (shorthand) |
+| `yarn test` | Run all tests (Noir + TypeScript) |
+| `yarn test:nr` | Run Noir contract tests only |
+| `yarn test:js` | Run TypeScript integration tests only |
+| `yarn bench` | Run benchmarks |
+| `yarn plot:non-interactive` | Generate static PNG plots |
+| `yarn plot:interactive` | Generate interactive HTML plots |
+| `yarn lint:prettier` | Format code with Prettier |
+| `yarn clean` | Remove build artifacts |
 
-## Contributing
+## Aztec Version
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Write tests for your changes
-4. Ensure all tests pass and benchmarks are acceptable
-5. Follow commit guidelines
-6. Commit your changes (`git commit -m 'feat: add amazing feature'`)
-7. Push to the branch (`git push origin feature/amazing-feature`)
-8. Open a Pull Request
-
-The automated benchmarking will run on your PR, providing performance insights compared to the base branch.
+This benchmark is built for **Aztec 3.0.0-devnet.2**.
 
 ## Resources
 
 - [Aztec Documentation](https://docs.aztec.network/)
 - [Noir Language Documentation](https://noir-lang.org/)
-- [Aztec Sandbox Quickstart](https://docs.aztec.network/developers/getting_started)
-- [Aztec Contracts Guide](https://docs.aztec.network/aztec/smart_contracts_overview)
+- [Aztec Private Kernel Circuits](https://docs.aztec.network/aztec/concepts/circuits/kernels/private_kernel)
 
 ## License
 
