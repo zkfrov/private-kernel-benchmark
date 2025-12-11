@@ -75,10 +75,9 @@ def create_stacked_bar_chart(group_names: List[str], component_data: Dict[str, L
     Create a beautiful stacked bar chart from the processed data.
     """
     # Set up the figure with better proportions
-    fig, ax = plt.subplots(figsize=(12, 8))
+    fig, ax = plt.subplots(figsize=(14, 8))
     
     # Define colors with much better distinction between PrivateCalls and private_kernel
-    # Order: PrivateCalls first (top of stack), then private_kernel, then others
     color_map = {
         # PrivateCalls (top of stack) - Bright, distinct warm colors
         'PrivateCalls:empty_function': '#FF4757',  # Bright red
@@ -87,12 +86,20 @@ def create_stacked_bar_chart(group_names: List[str], component_data: Dict[str, L
         'PrivateCalls:call_empty_function_3_times': '#FFB142',  # Bright yellow-orange
         'PrivateCalls:call_empty_function_4_times': '#FF6348',  # Bright coral
         'PrivateCalls:call_empty_function_5_times': '#FF3838',  # Bright crimson
+        'PrivateCalls:call_empty_function_6_times': '#E84118',  # Dark orange-red
+        'PrivateCalls:call_empty_function_7_times': '#C23616',  # Brick red
+        'PrivateCalls:call_empty_function_8_times': '#8B0000',  # Dark red
+        'PrivateCalls:call_empty_function_2x4_times': '#FF1493',  # Deep pink
+        'PrivateCalls:call_empty_function_4x2_times': '#FF69B4',  # Hot pink
         
         # private_kernel (middle) - Distinct cool colors
         'private_kernel_init': '#2ED573',  # Bright green
         'private_kernel_inner': '#1E90FF',  # Dodger blue
         'private_kernel_reset': '#5352ED',  # Royal blue
         'private_kernel_tail': '#3742FA',  # Indigo
+        
+        # hiding_kernel - distinct purple
+        'hiding_kernel': '#9B59B6',  # Amethyst purple
         
         # Others (bottom) - Neutral but distinct
         'SchnorrAccount:entrypoint': '#747D8C',  # Steel gray
@@ -114,7 +121,7 @@ def create_stacked_bar_chart(group_names: List[str], component_data: Dict[str, L
     # Create the stacked bars with PrivateCalls on top
     bars = []
     
-    # Sort components: PrivateCalls first, then private_kernel, then others
+    # Sort components: PrivateCalls first, then private_kernel, then hiding_kernel, then others
     sorted_components = []
     for component in component_names:
         if component.startswith('PrivateCalls:'):
@@ -123,7 +130,10 @@ def create_stacked_bar_chart(group_names: List[str], component_data: Dict[str, L
         if component.startswith('private_kernel'):
             sorted_components.append(component)
     for component in component_names:
-        if not component.startswith('PrivateCalls:') and not component.startswith('private_kernel'):
+        if component == 'hiding_kernel':
+            sorted_components.append(component)
+    for component in component_names:
+        if not component.startswith('PrivateCalls:') and not component.startswith('private_kernel') and component != 'hiding_kernel':
             sorted_components.append(component)
     
     for i, component in enumerate(sorted_components):
