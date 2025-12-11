@@ -16,6 +16,7 @@
     "build": "yarn compile && yarn codegen -f",
     "prepare": "husky",
     "ccc": "yarn clean && yarn compile && yarn codegen",
+    "bench": "NODE_NO_WARNINGS=1 aztec-benchmark",
     "plot": "tsx scripts/plot-benchmarks.ts",
     "plot:interactive": "tsx scripts/plot-benchmarks-interactive.ts"
   },
