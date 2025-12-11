@@ -1,6 +1,6 @@
 {
   "name": "aztec-boilerplate",
-  "version": "0.0.0",
+  "version": "v3.0.0-devnet.2",
   "repository": "https://github.com/defi-wonderland/aztec-boilerplate.git",
   "author": "Wonderland",
   "license": "MIT",
@@ -23,10 +23,10 @@
     "*.ts": "prettier --write -u"
   },
   "dependencies": {
-    "@aztec/accounts": "1.2.1",
-    "@aztec/aztec.js": "1.2.1",
-    "@aztec/noir-contracts.js": "1.2.1",
-    "@defi-wonderland/aztec-benchmark": "1.0.1"
+    "@aztec/accounts": "v3.0.0-devnet.2",
+    "@aztec/aztec.js": "v3.0.0-devnet.2",
+    "@aztec/noir-contracts.js": "v3.0.0-devnet.2",
+    "@defi-wonderland/aztec-benchmark": "v3.0.0-devnet.2"
   },
   "devDependencies": {
     "@types/node": "22.5.1",
