@@ -88,6 +88,24 @@ export default class PrivateCallsContractBenchmark extends Benchmark {
           .withWallet(wallet)
           .methods.call_empty_function_5_times(),
       },
+      {
+        caller: alice,
+        action: privateCallsContract
+          .withWallet(wallet)
+          .methods.call_empty_function_6_times(),
+      },
+      {
+        caller: alice,
+        action: privateCallsContract
+          .withWallet(wallet)
+          .methods.call_empty_function_7_times(),
+      },
+      {
+        caller: alice,
+        action: privateCallsContract
+          .withWallet(wallet)
+          .methods.call_empty_function_8_times(),
+      },
     ] as BenchmarkedInteraction[];
 
     return methods.filter(Boolean);

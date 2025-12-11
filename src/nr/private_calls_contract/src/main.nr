@@ -42,10 +42,46 @@ pub contract PrivateCalls {
         PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
     }
 
-    /// @notice MAX_PRIVATE_CALL_STACK_LENGTH_PER_CALL is 5
     /// @dev Calls empty_function 5 times
     #[external("private")]
     fn call_empty_function_5_times() {
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+    }
+
+    /// @dev Calls empty_function 6 times
+    #[external("private")]
+    fn call_empty_function_6_times() {
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+    }
+
+    /// @dev Calls empty_function 7 times
+    #[external("private")]
+    fn call_empty_function_7_times() {
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+    }
+
+    /// @dev Calls empty_function 8 times
+    /// @notice MAX_PRIVATE_CALL_STACK_LENGTH_PER_CALL = 8;
+    #[external("private")]
+    fn call_empty_function_8_times() {
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
+        PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
         PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
         PrivateCalls::at(context.this_address()).empty_function().call(&mut context);
         PrivateCalls::at(context.this_address()).empty_function().call(&mut context);

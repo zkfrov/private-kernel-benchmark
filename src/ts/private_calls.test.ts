@@ -88,4 +88,31 @@ describe("PrivateCalls Contract", () => {
       .wait();
     expect(tx.status).toEqual(TxStatus.SUCCESS);
   });
+
+  it("call_empty_function_6_times", async () => {
+    const tx = await privateCallsContract
+      .withWallet(wallet)
+      .methods.call_empty_function_6_times()
+      .send({ from: alice })
+      .wait();
+    expect(tx.status).toEqual(TxStatus.SUCCESS);
+  });
+
+  it("call_empty_function_7_times", async () => {
+    const tx = await privateCallsContract
+      .withWallet(wallet)
+      .methods.call_empty_function_7_times()
+      .send({ from: alice })
+      .wait();
+    expect(tx.status).toEqual(TxStatus.SUCCESS);
+  });
+
+  it("call_empty_function_8_times", async () => {
+    const tx = await privateCallsContract
+      .withWallet(wallet)
+      .methods.call_empty_function_8_times()
+      .send({ from: alice })
+      .wait();
+    expect(tx.status).toEqual(TxStatus.SUCCESS);
+  });
 });
